@@ -20,5 +20,20 @@ describe Game do
         expect(resulting_table).to eq(expected_table)
       end
     end
+
+    context 'the selected slot is occupied' do
+      before do
+        allow(Random).to receive(:rand).and_return(3, 4)
+      end
+
+      it 'recursively loops and updates empty slot' do
+        expected_table = [[1, 2, 'O'],
+                          ['O', 'X', 6],
+                          ['O', 8, 9]]
+        expect(Random).to receive(:rand).twice
+        resulting_table = game.computer(mock_table)
+        expect(resulting_table).to eq(expected_table)
+      end
+    end
   end
 end
