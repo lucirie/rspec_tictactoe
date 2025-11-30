@@ -3,9 +3,9 @@ require_relative '../tictactoe'
 describe Game do
   describe '#computer' do
     subject(:game) { described_class.new }
-    mock_table = [[1, 2, 'O'],
-                  [4, 'X', 6],
-                  ['O', 8, 9]]
+    let(:mock_table) { [[1, 2, 'O'],
+                        [4, 'X', 6],
+                        ['O', 8, 9]] } 
 
     context 'the selected slot is empty' do
       before do
