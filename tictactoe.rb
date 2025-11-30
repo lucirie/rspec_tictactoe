@@ -95,4 +95,4 @@ class Game
   end
 end
 
-Game.new.new_game
+# Game.new.new_game
