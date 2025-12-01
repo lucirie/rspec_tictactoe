@@ -104,13 +104,33 @@ describe Game do
       end
     end
 
-    context 'horizontal win for computer' do
+    context 'vertical win for human player' do
       it 'outputs error message' do
         mock_table = [[1, 'X', 3],
                       [4, 'X', 6],
                       [7, 'X', 9]]
 
         expect { game.game_end?(mock_table) }.to output("You win!! Vertical Win!!\n").to_stdout
+      end
+    end
+
+    context 'oblique win for computer' do
+      it 'outputs error message' do
+        mock_table = [['O', 2, 3],
+                      [4, 'O', 6],
+                      [7, 8, 'O']]
+
+        expect { game.game_end?(mock_table) }.to output("You lose.. Computer wins in Oblique.\n").to_stdout
+      end
+    end
+
+    context 'oblique win for human player' do
+      it 'outputs error message' do
+        mock_table = [['X', 2, 3],
+                      [4, 'X', 6],
+                      [7, 8, 'X']]
+
+        expect { game.game_end?(mock_table) }.to output("You win!! Oblique Win!!\n").to_stdout
       end
     end
   end
