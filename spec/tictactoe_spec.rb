@@ -72,4 +72,26 @@ describe Game do
       end
     end
   end
+
+  describe '#game_end?' do
+  subject(:game) { described_class.new }
+    context 'horizontal win for human player' do
+      it 'prints human win message' do
+        mock_table = [[1, 2, 3],
+                      ['X', 'X', 'X'],
+                      [7, 8, 9]]
+        expect { game.game_end?(mock_table) }.to output("You win!! Horizontal Win!!\n").to_stdout
+      end
+    end
+
+    context 'horizontal win for computer' do
+      it 'outputs error message' do
+        mock_table = [[1, 2, 3],
+                      ['O', 'O', 'O'],
+                      [7, 8, 9]]
+
+        expect { game.game_end?(mock_table) }.to output("You lose.. Computer wins Horizontally.\n").to_stdout
+      end
+    end
+  end
 end
