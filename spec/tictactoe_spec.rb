@@ -93,5 +93,25 @@ describe Game do
         expect { game.game_end?(mock_table) }.to output("You lose.. Computer wins Horizontally.\n").to_stdout
       end
     end
+
+    context 'vertical win for computer' do
+      it 'outputs error message' do
+        mock_table = [[1, 'O', 3],
+                      [4, 'O', 6],
+                      [7, 'O', 9]]
+
+        expect { game.game_end?(mock_table) }.to output("You lose.. Computer wins Vertically.\n").to_stdout
+      end
+    end
+
+    context 'horizontal win for computer' do
+      it 'outputs error message' do
+        mock_table = [[1, 'X', 3],
+                      [4, 'X', 6],
+                      [7, 'X', 9]]
+
+        expect { game.game_end?(mock_table) }.to output("You win!! Vertical Win!!\n").to_stdout
+      end
+    end
   end
 end
